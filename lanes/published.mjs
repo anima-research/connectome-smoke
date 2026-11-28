@@ -69,7 +69,7 @@ const S = (p) => p.replace('@animalabs/', '');
   writeFileSync(join(WORK, 'package.json'), JSON.stringify(pkg, null, 2));
 
   const installOk = await step(`npm install (${LANE})`, () => {
-    const specs = [HOST_SPEC, '@animalabs/heartbeat-mcpl@latest', '@animalabs/discord-mcpl@latest', 'typescript@^5', '@types/bun', '@types/node@^22'];
+    const specs = [HOST_SPEC, '@animalabs/heartbeat-mcpl@latest', '@animalabs/discord-mcpl@latest', 'typescript@^5', '@types/bun', '@types/node@^22', '@types/turndown@^5.0.6'];
     const r = sh('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error', ...specs], { cwd: WORK, timeout: 900_000 });
     return (r.stdout + r.stderr).trim().split('\n').slice(-3).join('\n');
   });
