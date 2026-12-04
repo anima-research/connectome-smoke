@@ -28,6 +28,7 @@ const { opt } = parseArgs(process.argv.slice(2));
 const WORK = opt('workdir') ? resolve(opt('workdir')) : mkdtempSync(join(tmpdir(), 'connectome-smoke-source-'));
 const REPORT = opt('report', join(WORK, 'report.json'));
 const SUMMARY = opt('summary', join(WORK, 'summary.md'));
+const FAILURE_SUMMARY = opt('failure-summary');
 const ORG = opt('org', 'anima-research');
 const ONLY = opt('only') ? opt('only').split(',') : null;   // debug: subset of repos
 const SRC = join(WORK, 'src');
@@ -164,7 +165,7 @@ function testSummary(r) {
 function done() {
   const h = (r) => (report.heads[r] ?? '—').split(' ')[0];
   finish({
-    report, t0, reportPath: REPORT, summaryPath: SUMMARY,
+    report, t0, reportPath: REPORT, summaryPath: SUMMARY, failureSummaryPath: FAILURE_SUMMARY,
     headline: `mains: host ${h('connectome-host')} · af ${h('agent-framework')} · cm ${h('context-manager')} · membrane ${h('membrane')} · mcpl-core ${h('mcpl-core-ts')} · discord-mcpl ${h('discord-mcpl')} · portal ${h('portal')} · voice-kit ${h('voice-kit')} · chronicle@${report.chronicle ?? '?'} (npm)`,
   });
 }

@@ -22,6 +22,7 @@ and the newest Node with the newest Bun.
 | `published` | `npm install @animalabs/connectome-host` (+ heartbeat-mcpl, discord-mcpl) into an empty dir resolves, postinstall builds the web UI, chronicle's native binding loads, the host's TS source typechecks against the published deps' `.d.ts`, the host boots headless on the mock provider with a real MCPL server, takes a turn, serves `/healthz` (auth enforced), writes a provider receipt, offers the MCPL tools to the model, shuts down clean — then boots **again** on the same store and takes a second turn. Reports each package's resolved version vs. its `latest` tag (caret on 0.x is minor-locked, so a consumer can legitimately be behind — the report shows it) and nested duplicate copies of core packages (fails on core). |
 | `latest` | same, with every `@animalabs/*` forced to its `latest` dist-tag via npm overrides — "is newest-of-everything coherent?" |
 | `source` | clone `main` of voice-kit, mcpl-core-ts, membrane, context-manager, agent-framework, connectome-host, heartbeat-mcpl, discord-mcpl, portal (protocol/client/mcpl/relay); per repo: strict `npm ci` → build → typecheck → test, in `file:`-link order (voice-kit before discord-mcpl and portal-relay). Then compose host@main + membrane/cm/af@main into one tree (nested copies removed, single symlink root; chronicle from npm — Rust) — typecheck the host against the sibling mains and boot it twice. |
+| `rust` | verify the Rust crates (`mcpl-core`, `chronicle`): probe `rustc`/`cargo`, check `Cargo.toml` and `rust-version` floors, run `cargo check --all-targets` and `cargo test` (or against local checkouts via `--src-dir DIR --offline`). |
 
 Every run, a lane on one runtime, leaves `report-<lane>-<runtime>.json` and
 `summary-<lane>-<runtime>.md` as artifacts, and, when the run reached the
@@ -36,10 +37,11 @@ node lanes/published.mjs                       # consumer view
 node lanes/published.mjs --lane latest         # newest-of-everything
 node lanes/source.mjs                          # mains, ~10 min
 node lanes/source.mjs --only voice-kit,discord-mcpl   # subset, no compose
+node lanes/rust.mjs --src-dir .. --offline            # Rust crates (mcpl-core, chronicle) offline
 ```
 
 Options: `--workdir DIR` (default: a temp dir, deleted on pass unless
-`--keep`), `--report FILE`, `--summary FILE`, `--host @animalabs/connectome-host@<spec>`.
+`--keep`), `--report FILE`, `--summary FILE`, `--failure-summary FILE` (structured JSON failure summary), `--host @animalabs/connectome-host@<spec>`.
 Exit 0 = pass.
 
 `npm test` runs the tests of the notifier, the registry manifest and the
