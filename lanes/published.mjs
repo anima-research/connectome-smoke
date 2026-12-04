@@ -38,6 +38,7 @@ const LANE = opt('lane', 'published');
 const WORK = opt('workdir') ? resolve(opt('workdir')) : mkdtempSync(join(tmpdir(), `connectome-smoke-${LANE}-`));
 const REPORT = opt('report', join(WORK, 'report.json'));
 const SUMMARY = opt('summary', join(WORK, 'summary.md'));
+const FAILURE_SUMMARY = opt('failure-summary');
 const HOST_SPEC = opt('host', '@animalabs/connectome-host@latest');
 const KEEP = flag('keep');
 
@@ -143,7 +144,7 @@ function done() {
   if (report.nestedDuplicates.length) extra.push(`nested copies: ${report.nestedDuplicates.join(', ')}`);
   if (!KEEP && !opt('workdir')) process.on('exit', () => { try { rmSync(WORK, { recursive: true, force: true }); } catch { /* noop */ } });
   finish({
-    report, t0, reportPath: REPORT, summaryPath: SUMMARY,
+    report, t0, reportPath: REPORT, summaryPath: SUMMARY, failureSummaryPath: FAILURE_SUMMARY,
     headline: `host ${v('@animalabs/connectome-host')} · af ${v('@animalabs/agent-framework')} · cm ${v('@animalabs/context-manager')} · membrane ${v('@animalabs/membrane')} · chronicle ${v('@animalabs/chronicle')} · mcpl-core ${v('@animalabs/mcpl-core')}`,
     extraLines: extra,
   });
